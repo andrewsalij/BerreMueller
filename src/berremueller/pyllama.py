@@ -2365,7 +2365,7 @@ class StackModel(Model):
             if (self.mu_list is not None):
                 cur_mu = self.mu_list[k]
                 if cur_mu.ndim == 3: cur_mu = cur_mu[:, :, 0]
-            else: cur_mu = np.zeros((3,3))
+            else: cur_mu = np.ones((3,3))
             layer = Layer(cur_eps, self.thickness_list[k], self.Kx, self.k0,mag_elec = cur_mag_elec,elec_mag = cur_elec_mag,mu = cur_mu,
                           berreman_method=self.tensor_handling)
             stack_structure.layers.append(layer)
